@@ -5,22 +5,17 @@ on:
     branches: [ keychron_bpro ]
   workflow_dispatch:
 
-
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:3.5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Zephyr SDK and West
-        uses: zephyrproject-rtos/setup-zephyr-sdk@v0.1.5
-        with:
-          west-init: false
-
       - name: Initialize and update West workspace
         run: |
-          pip3 install west
           west init -l app/
           west update --narrow -o=--depth=1
           west zephyr-export
